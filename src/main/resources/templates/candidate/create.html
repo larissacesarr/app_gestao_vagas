@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Cadastro do Candidato</title>
+</head>
+
+<body class="min-h-screen bg-[#eaf2fb] flex items-center justify-center">
+    <form id="submitForm" action="" class="space-y-4" th:action="@{/candidate/create}" method="post"
+        th:object="${candidate}">
+        <div class="flex gap-16 max-w-5xl w-full px-6">
+            <div class="bg-white rounded-2xl shadow-xl p-10 w-full max-w-md">
+                <p class="text-slate-500 mb-6">Candidato, crie seu cadastro gratuitamente.</p>
+                <div class="relative">
+                    <input type="text" name="username" th:field="*{username}"
+                        class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Usuário">
+                    <span class="absolute left-3 top-4 text-slate-400">👤</span>
+                </div>
+                <div class="relative">
+                    <input type="text" name="name" th:field="*{name}"
+                        class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Nome">
+                    <span class="absolute left-3 top-4 text-slate-400">📝</span>
+                </div>
+                <div class="relative">
+                    <input type="email" name="email" th:field="*{email}"
+                        class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="E-mail">
+                    <span class="absolute left-3 top-4 text-slate-400">✉️</span>
+                </div>
+                <div class="relative">
+                    <input type="password" name="password" id="password" th:field="*{password}"
+                        class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Senha">
+                    <span class="absolute left-3 top-4 text-slate-400">🔒</span>
+                </div>
+                <div class="relative">
+                    <input type="password" name="confirmpassword" id="confirmpassword"
+                        class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Confirme sua senha">
+                    <span class="absolute left-3 top-4 text-slate-400">🔒</span>
+                </div>
+                <textarea name="description"
+                    class="w-full my-1 pl-10 h-11 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Digite uma breve descrição sobre você" th:field="*{description}"></textarea>
+                <p class="text-red-400" th:if="${error_massage}" th:text="${error_massage}"></p>
+                <p class="text-red-400 hidden" id="password_error"> As senhas não conferem</p>
+                <button
+                    class="w-full mt-4 bg-gradient-to-r from-green-600 to-green-500 text-white h-12 rounded-xl font-semibold hover:opacity-90 transition">
+                    Criar conta gratuita
+                </button>
+                <p class="text-sm text-slate-500 mt-6 text-center">
+                    Já possue conta?
+                <a href="/candidate/login"
+                    class="text-green-600 font-medium hover:underline">Faça login</a>
+                </p>
+            </div>
+        </div>
+    </form>
+    <div class="hidden md:flex bg-[#0f3a5f] rounded-2xl p-8 text-white w-80 flex-col justify-center">
+        <div class="text-5xl mb-6">📋</div>
+        <h2 class="text-2xl font-semibold mb-4">
+            Gestão de Vagas
+        </h2>
+        <p class="text-slate-300 text-sm">
+            Organize processos seletivos de forma simples e eficiente.
+        </p>
+    </div>
+    </div>
+</body>
+
+<script>
+    document.getElementById("submitForm").addEventListener("submit", (event) => {
+        var password = document.getElementById("password").value;
+        var confirmpassword = document.getElementById("confirmpassword").value;
+
+        if (password !== confirmpassword) {
+            document.getElementById("password_error").classList.remove("hidden");
+            event.preventDefault();
+        }
+    })
+</script>
+
+</html>

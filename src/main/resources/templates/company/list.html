@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Listagem de Vagas</title>
+</head>
+
+<body class="bg-sky-200 h-screen flex flex-col">
+    
+     <nav class="bg-[#0f3a5f]">
+      <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div class="relative flex h-16 items-center justify-start text-white">
+          <div class="text-white space-x-4">
+            <a href="/company/jobs">Cadastro</a>
+            <a href="/company/jobs/list" class="bg-gray-900 rounded-md px-3 py-2">Listagem</a>
+            <a href="/company/logout">Logout</a>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <p class="text-center text-3xl pt-5 font-bold">Listagem de Vagas</p>
+    <div class="flex-grow flex pt-10 justify-center">
+        <div class="pb-3 w-9/12 max-w-full">
+          <table class="w-full">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="text-left py-2 px-4">ID</th>
+              <th class="text-left py-2 px-4">Descrição</th>
+              <th class="text-left py-2 px-4">Benefícios</th>
+              <th class="text-left py-2 px-4">Nível</th>
+            </tr>
+          </thead>
+          <tbody class="bg-gray-100">
+            <tr th:each="job: ${jobs}">
+              <td class="border px-4 p-y2" th:text="${job.id}"></td>
+              <td class="border px-4 py-2" th:text="${job.description}"></td>
+              <td class="border px-4 py-2" th:text="${job.benefits}"></td>
+              <td class="border px-4 py-2" th:text="${job.level}"></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+    </div>
+</body>
+
+</html>
